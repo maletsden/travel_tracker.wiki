@@ -1,3 +1,5 @@
+==Реалізація Track ADT==
+
 <pre>
 class Track {
     /**
@@ -23,8 +25,8 @@ class Track {
      * 
      * This method calculates the direction of this Track.
      * 
-     * If there are more that 1 marker on the Track and
-     * everything calculted properly, calls a callback that 
+     * If there is more than one marker on the Track and
+     * everything calculated properly, calls a callback that 
      * draws a direction on the main map
      * 
      */
@@ -108,7 +110,12 @@ class Track {
      * @returns {Object} -- pointer to the last element in the Track
      */
     peek() {
-        return this.track[this.track.length - 1]
+        return this.track[this.track.length - 1];
     }
 }
 </pre>
+
+
+
+===Отримані дані===
+* Після одержані даних з сайту https://castles.com.ua/index.html і у подальшому досліджені, користуючить Google Maps Api, вдалось отримати 1505 різних унікальних місць України.
