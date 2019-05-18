@@ -1,0 +1,67 @@
+===Список потрібних даних===
+* Адреси замків та храмів Укріїни розмішені на сайті https://castles.com.ua/index.html.
+
+===Перелік операцій, які потрібні для роботи з даними===
+* Отримання всіх посилань на сторінки, на яких містяться адреси замків.
+* При переході на нові сторінки не встрачати назву регіону.
+* Опрацювання за допомогою функціоналу бібліотеки Scrapy всі знайдених сторінок також принагідно пошук координатів за отриманими адресами, користуючись Google Maps бібліотекою.
+* Збереження даних в файлі, оскільки зміни даних на сайті відбуваються вкрай рідко, то не є доцільним повторяти вище згадані операції при кожному сапуску веб сторінки.
+* Подальше зчитування з файлу даних вже безпосередньо під час запуску веб сторінки, використовуючи бібліотеку Flask, та передача цих даний в .html файл
+* Візуалізація отриманих даних на стороні клієнта, використовуючи Google Maps API.
+
+===Абстрактний тип даних, який необхідний для вирішення завдань дослідження===
+Для побудови шляху мандрівки буде використовуватися абстрактий тип даних - Тrack. Цей клас буде побудований на основі стандартного типу даних для мови програмування JavaScript - масив. Так рішення, яке цільком обдуманим, оскільки перевага від швидкої індексації буде значно більшою, аніж, на приклад, від швидкої вставки в зв'язану структуру. 
+
+<pre>
+class Track {
+    /**
+     * This method initialize basic confiuration for this class
+     * and creates Track using standart dynamic Array
+     * 
+     * @param {Object} traveltracker -- pointer to the main
+     * class of this application
+     */
+    constructor() {}
+
+    /**
+     * 
+     * This method calculates the direction of this Track
+     * 
+     * @return {number} -- the distance of this Track
+     */
+    calculateDirection() {}
+
+    /**
+     * 
+     * This method calculates the duration of this Track
+     * 
+     * @return {number} -- the duration of this Track
+     */
+    calculateDuration() {}
+
+    /**
+     * This method updates the <div> where total distance is saved
+     * 
+     * @param {string} div_id -- the id of the <div> which we will update
+     * 
+     */
+    updateDistance(div_id) {}
+
+    /**
+     * This method updates the <div> where total duration is saved
+     * 
+     * @param {string} div_id -- the id of the <div> which we will update
+     * 
+     */
+    updateDuration(div_id) {}
+
+    /**
+     * @param {Object} marker -- marker(point on map) to some coordinates
+     * 
+     * method .push() will add a given marker to this Truck
+     */
+    push() {}
+}
+</pre>
+[[File:track.png]]
+
